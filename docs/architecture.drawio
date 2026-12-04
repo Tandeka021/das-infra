@@ -1,0 +1,108 @@
+<mxfile host="app.diagrams.net" modified="2026-12-04T00:00:00.000Z" agent="das-infra" version="24.0.0" type="device">
+  <diagram name="DasRdsStack" id="das-rds-stack-arch">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="das-infra: DasRdsStack" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="400" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Developer -->
+        <mxCell id="dev" value="You&#10;(das-africa AWS account)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- CDK box -->
+        <mxCell id="cdk" value="AWS CDK (TypeScript)&#10;aws-cdk-lib 2.278.0&#10;constructs 10.4.2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="150" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dev-cdk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="dev" target="cdk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CloudFormation -->
+        <mxCell id="cfn" value="AWS CloudFormation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="40" y="260" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cdk-cfn" value="cdk synth / cdk deploy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="cdk" target="cfn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Tools used panel -->
+        <mxCell id="tools" value="Tools used&#10;&#10;AWS CDK v2 (TypeScript)&#10;aws-cdk-lib, constructs&#10;Amazon VPC&#10;Amazon RDS (PostgreSQL 16)&#10;AWS Secrets Manager&#10;AWS CloudFormation" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=10;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="220" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- AWS Account outer boundary -->
+        <mxCell id="account" value="AWS account 889378314621 (eu-west-1)" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fillColor=none;strokeColor=#232F3E;dashed=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="60" width="860" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cfn-account" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="cfn" target="account">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- VPC boundary -->
+        <mxCell id="vpc" value="VPC: DasVpc (2 AZs, natGateways: 0)" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="100" width="800" height="620" as="geometry" />
+        </mxCell>
+
+        <!-- AZ1 -->
+        <mxCell id="az1" value="eu-west-1a" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fillColor=#ffffff;strokeColor=#6c8ebf;dashed=1;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="360" y="140" width="360" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="subnet1" value="Private isolated subnet&#10;DasVpcprivatedbSubnet1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="380" y="175" width="300" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- AZ2 -->
+        <mxCell id="az2" value="eu-west-1b" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fillColor=#ffffff;strokeColor=#6c8ebf;dashed=1;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="140" width="360" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="subnet2" value="Private isolated subnet&#10;DasVpcprivatedbSubnet2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="760" y="175" width="300" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Security group -->
+        <mxCell id="sg" value="DbSecurityGroup -- inbound only from inside the VPC, no all-outbound" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="380" y="320" width="680" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s1-sg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;" edge="1" parent="1" source="subnet1" target="sg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s2-sg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;" edge="1" parent="1" source="subnet2" target="sg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- enableRds toggle boundary -->
+        <mxCell id="toggle" value="Only when enableRds=true" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=6;fillColor=#fff2cc;strokeColor=#d6b656;dashed=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="400" width="680" height="220" as="geometry" />
+        </mxCell>
+
+        <!-- RDS instance -->
+        <mxCell id="rds" value="RDS PostgreSQL&#10;db.t4g.micro, single-AZ&#10;20GB GP3, encrypted at rest&#10;not publicly accessible" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="420" y="450" width="280" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Secrets Manager -->
+        <mxCell id="secret" value="Secrets Manager&#10;das-africa/rds/admin-credentials&#10;generated admin password" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="740" y="450" width="280" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e-rds-secret" value="credentials" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="rds" target="secret">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Cost notes -->
+        <mxCell id="note-off" value="Default (enableRds=false): only the VPC and security group above deploy. $0/month." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#e5f4e4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="650" width="390" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note-on" value="enableRds=true: adds RDS (~$12-15/month) and the Secrets Manager secret (~$0.40/month)." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#fdf2e9;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="740" y="650" width="390" height="50" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

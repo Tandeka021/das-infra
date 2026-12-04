@@ -5,6 +5,12 @@ Shared because the one thing it provisions so far, a Postgres database to
 replace Convex, would serve both das-repo (the web app) and
 das-supplier-engagement-tool (the WhatsApp bot), not just one of them.
 
+## Architecture
+
+![DasRdsStack architecture](docs/architecture.png)
+
+Editable source: `docs/architecture.drawio` (open at [diagrams.net](https://app.diagrams.net)).
+
 ## What's here
 
 `DasRdsStack` (`lib/das-rds-stack.ts`): a VPC plus, gated behind a flag, an
